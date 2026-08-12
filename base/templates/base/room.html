@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ room.name }}</title>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'home' %}">Back to Home</a>
+
+        <h1>Room Name:{{ room.name }}</h1>
+
+        <p>
+            Topic:{{ room.topic }}
+        </p>
+
+        <p>
+            Hostname: {{ room.host.username }}
+        </p>
+
+        <p>
+            Description : {{ room.description }}
+        </p>
+ 
+
+    </div>
+</body>
+</html>
