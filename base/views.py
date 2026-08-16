@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth import authenticate,login,logout
 from django.contrib.auth.models import User
@@ -6,8 +6,6 @@ from django.contrib.auth.decorators import login_required
 
 from . models import Topic,Room,Message
 from .forms import RoomForm
-
-
 
 
 def home(request):
@@ -98,3 +96,48 @@ def room(request,pk):
     }
 
     return render(request,'base/room.html',context)
+
+
+@login_required
+def update_room(request,pk):
+    room = get_object_or_404(Room,id=pk)
+
+    if request.user != room.host:
+        return redirect('home')
+
+    form = RoomForm(instance=room)
+
+    if request.method == "POST":
+
+        form = RoomForm(request.POST , instance=room)
+
+        if form.is_valid():
+            form.save()
+
+            return redirect('room', pk=room.id)
+
+    context = {
+        'form':form,
+        'room':room,
+    }
+
+    return render(request,'base/create_room.html',context)
+
+
+@login_required
+def delete_room(request,pk):
+    room = get_object_or_404(Room,id=pk)
+
+    if request.user != room.host:
+        return redirect('home')
+    
+
+    if request.method == "POST":
+        room.delete()
+        return redirect('home')
+
+    context = {
+        'room':room,
+    }
+
+    return render(request,'base/delete_room.html',context)

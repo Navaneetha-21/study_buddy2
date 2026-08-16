@@ -22,8 +22,19 @@
         <p>
             Description : {{ room.description }}
         </p>
+
+        <div class="update">
+            {% if request.user == room.host %}
+                <a href="{% url 'update' room.id %}">Edit Room</a>
+
+                <a href="{% url 'delete' room.id %}">Delete Room</a>
+
+            {% endif %}
+        </div>
  
 
     </div>
+
+
 </body>
 </html>

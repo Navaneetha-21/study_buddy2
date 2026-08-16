@@ -3,15 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create_room</title>
+    <title>{% if room %}
+             Update_room 
+            {% else %}
+             Create_room 
+            {% endif %}
+    </title>
 </head>
 <body>
+    {% if room %}
+    <h1>Update</h1>
+    {% else %}
+    <h1>Create</h1>
+    {% endif %}
     <div class="room">
         <form action="" method="post">
             {% csrf_token %}
             {{ form.as_p }}
 
-            <button type="submit">Create Room</button>
+            <button type="submit">{% if room %}
+                 Update room
+            {% else %}
+              Create room 
+            {% endif %}</button>
         </form>
     </div>
     

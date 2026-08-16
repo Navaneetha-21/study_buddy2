@@ -8,4 +8,6 @@ urlpatterns =[
     path("login_user/",views.login_view,name='login'),
     path('logout_user/',views.logout_view,name='logout'),
     path('room/<int:pk>/',views.room,name='room'),
+    path('update_room/<int:pk>/',views.update_room,name='update'),
+    path('delete_room/<int:pk>/',views.delete_room,name='delete'),
 ]
